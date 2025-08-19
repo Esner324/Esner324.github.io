@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expres Junior | Viajes Internacionales</title>
+  <meta name="description" content="Expres Junior: agencia de viajes internacionales. Encuentra destinos, paquetes y promociones. Reserva fácil y rápido." />
+
+  <!-- ====== Estilos CSS (en el mismo archivo) ====== -->
+  <style>
+    :root{
+      --primary:#2563eb; /* azul */
+      --primary-600:#1e40af;
+      --secondary:#10b981; /* verde */
+      --bg:#0b1020;
+      --muted:#e5e7eb;
+      --text:#0f172a;
+      --card:#ffffff;
+      --ring: rgba(37,99,235,0.35);
+      --shadow: 0 10px 25px rgba(2,6,23,0.12);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Arial,sans-serif;color:var(--text);background:#f7f8fb}
+
+    /* ====== Barra superior ====== */
+    header{
+      position:sticky; top:0; z-index:30;
+      background:rgba(255,255,255,0.85);
+      backdrop-filter:saturate(180%) blur(10px);
+      border-bottom:1px solid #eef2f7;
+    }
+    .container{max-width:1200px; margin:0 auto; padding:0 20px}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:68px}
+    .brand{display:flex; gap:10px; align-items:center; text-decoration:none}
+    .brand .logo{
+      width:38px; height:38px; border-radius:12px; display:grid; place-items:center; color:white;
+      background:linear-gradient(135deg,var(--primary),#7c3aed);
+      box-shadow: var(--shadow);
+    }
+    .brand span{font-weight:800; letter-spacing:.2px; color:#0b132b}
+
+    .menu{display:flex; gap:6px; flex-wrap:wrap}
+    .menu a{
+      text-decoration:none; color:#0b132b; font-weight:600; padding:10px 14px; border-radius:12px
+    }
+    .menu a.active, .menu a:hover{background:#e9efff; color:var(--primary)}
+    .cta{display:flex; gap:10px}
+    .btn{border:0; cursor:pointer; padding:10px 16px; border-radius:14px; font-weight:700}
+    .btn.primary{background:var(--primary); color:#fff; box-shadow:0 8px 18px var(--ring)}
+    .btn.ghost{background:#eef2ff; color:var(--primary-600)}
+
+    /* ====== Secciones (páginas) ====== */
+    main{padding-bottom:60px}
+    section.page{display:none; padding:48px 0}
+    section.page.active{display:block}
+
+    /* ====== Hero ====== */
+    .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center}
+    .hero-card{
+      background:var(--card); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow);
+    }
+    .hero h1{font-size:clamp(28px,3.2vw,44px); margin:0 0 10px}
+    .hero p{margin:0 0 18px; color:#334155}
+    .badge{display:inline-flex; align-items:center; gap:8px; font-size:13px; padding:6px 10px; border-radius:999px; background:#ecfeff; color:#0369a1; font-weight:700}
+
+    .search-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px}
+    .field{display:flex; flex-direction:column; gap:6px}
+    label{font-size:12px; color:#475569; font-weight:700}
+    input, select{padding:12px 12px; border:1.5px solid #e5e7eb; border-radius:12px; outline:0}
+    input:focus, select:focus{border-color:var(--primary); box-shadow:0 0 0 4px var(--ring)}
+
+    .hero-img{
+      background:linear-gradient(160deg,#e0f2fe,#ecfeff 60%);
+      border-radius:var(--radius); position:relative; overflow:hidden; min-height:320px
+    }
+    .hero-img img{width:100%; height:100%; object-fit:cover; display:block; opacity:.95}
+    .ribbon{position:absolute; top:16px; left:16px; background:#111827; color:#fff; padding:6px 10px; border-radius:999px; font-size:12px; letter-spacing:.3px}
+
+    /* ====== Tarjetas ====== */
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+    .card{background:var(--card); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column}
+    .card img{width:100%; height:180px; object-fit:cover}
+    .card .content{padding:18px}
+    .card h3{margin:0 0 6px; font-size:18px}
+    .chip{display:inline-block; background:#eef2ff; color:var(--primary-600); padding:6px 10px; border-radius:999px; font-size:12px; font-weight:700}
+
+    /* ====== Sección CTA ====== */
+    .cta-strip{margin-top:28px; background:linear-gradient(90deg,var(--primary),#7c3aed); color:#fff; border-radius:20px; padding:22px; display:flex; align-items:center; justify-content:space-between}
+    .cta-strip .text{font-weight:700}
+
+    /* ====== Listas y tablas ====== */
+    .list{display:grid; gap:12px}
+    .list li{background:#ffffff; border:1px solid #eef2f7; padding:14px; border-radius:14px}
+    table{width:100%; border-collapse:collapse; background:var(--card); box-shadow:var(--shadow); border-radius:18px; overflow:hidden}
+    th,td{padding:14px 12px; border-bottom:1px solid #f1f5f9; text-align:left}
+    th{background:#f8fafc; font-size:13px; color:#475569; text-transform:uppercase; letter-spacing:.6px}
+    tr:last-child td{border-bottom:none}
+
+    /* ====== Footer ====== */
+    footer{border-top:1px solid #eef2f7; padding:32px 0; background:#ffffff}
+    .foot{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:18px}
+    .foot p{color:#475569}
+    .foot a{display:block; text-decoration:none; color:#0b132b; padding:6px 0}
+
+    /* ====== Responsivo ====== */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+      .search-grid{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .foot{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 620px){
+      .menu{display:none}
+      .search-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" data-link>
+        <div class="logo" aria-hidden="true">✈️</div>
+        <span>Expres Junior</span>
+      </a>
+      <nav class="menu" aria-label="Navegación principal">
+        <a href="#home" data-link class="active">Inicio</a>
+        <a href="#destinos" data-link>Destinos</a>
+        <a href="#paquetes" data-link>Paquetes</a>
+        <a href="#nosotros" data-link>Nosotros</a>
+        <a href="#blog" data-link>Blog</a>
+        <a href="#contacto" data-link>Contacto</a>
+      </nav>
+      <div class="cta">
+        <button class="btn ghost" onclick="go('#ayuda')">Ayuda</button>
+        <button class="btn primary" onclick="go('#reservar')">Reservar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =================== INICIO =================== -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-card">
+          <span class="badge">🌎 Viajes internacionales • Mejor precio garantizado</span>
+          <h1>Explora el mundo con <span style="color:var(--primary)">Expres Junior</span></h1>
+          <p>Vuela desde Perú a los destinos más soñados. Compara tarifas, arma tu paquete y vive experiencias inolvidables.</p>
+
+          <div class="search-grid" role="search">
+            <div class="field">
+              <label for="origen">Origen</label>
+              <input id="origen" placeholder="Lima (LIM)" value="Lima (LIM)" />
+            </div>
+            <div class="field">
+              <label for="destino">Destino</label>
+              <input id="destino" placeholder="Madrid (MAD)" />
+            </div>
+            <div class="field">
+              <label for="ida">Ida</label>
+              <input id="ida" type="date" />
+            </div>
+            <div class="field">
+              <label for="vuelta">Vuelta</label>
+              <input id="vuelta" type="date" />
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px">
+            <select id="pasajeros" aria-label="Pasajeros">
+              <option>1 pasajero</option>
+              <option>2 pasajeros</option>
+              <option>3 pasajeros</option>
+              <option>4 pasajeros</option>
+            </select>
+            <button class="btn primary" onclick="go('#resultados')">Buscar vuelos</button>
+          </div>
+        </div>
+        <div class="hero-img">
+          <span class="ribbon">Promos 2x1 • Europa</span>
+          <img alt="Avión sobre paisaje" src="https://images.unsplash.com/photo-1526779259212-939e64788e3c?q=80&w=1600&auto=format&fit=crop"/>
+        </div>
+      </div>
+
+      <h2 style="margin:34px 0 14px">Ofertas destacadas</h2>
+      <div class="grid">
+        <article class="card">
+          <img alt="París" src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="content">
+            <h3>París desde $699</h3>
+            <p>Ida y vuelta + 1 maleta. Salidas en octubre.</p>
+            <span class="chip">Europa</span>
+          </div>
+        </article>
+        <article class="card">
+          <img alt="Miami" src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="content">
+            <h3>Miami desde $399</h3>
+            <p>Vuelo directo. Incluye equipaje de mano.</p>
+            <span class="chip">América</span>
+          </div>
+        </article>
+        <article class="card">
+          <img alt="Tokio" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="content">
+            <h3>Tokio desde $899</h3>
+            <p>Conexión en LAX. 7 noches de hotel.</p>
+            <span class="chip">Asia</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="cta-strip">
+        <div class="text">¿Eres estudiante? 🔖 Obtén 10% de descuento en tu primera reserva con código <strong>JUNIOR10</strong></div>
+        <button class="btn ghost" onclick="go('#reservar')">Aplicar descuento</button>
+      </div>
+    </section>
+
+    <!-- =================== DESTINOS =================== -->
+    <section id="destinos" class="page">
+      <h2>Destinos populares</h2>
+      <p>Encuentra tu próximo destino internacional favorito.</p>
+      <div class="grid">
+        <article class="card">
+          <img alt="Madrid" src="https://images.unsplash.com/photo-1528901166007-3784c7dd3653?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="content"><h3>Madrid</h3><p>Museos, tapas y fútbol de primer nivel.</p><span class="chip">España</span></div>
+        </article>
+        <article class="card">
+          <img alt="Nueva York" src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="content"><h3>Nueva York</h3><p>Rascacielos, Broadway y Central Park.</p><span class="chip">EE. UU.</span></div>
+        </article>
+        <article class="card">
+          <img alt="Río de Janeiro" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="content"><h3>Río de Janeiro</h3><p>Playas espectaculares y alegría sin fin.</p><span class="chip">Brasil</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================== PAQUETES =================== -->
+    <section id="paquetes" class="page">
+      <h2>Paquetes internacionales</h2>
+      <p>Arma tu viaje con vuelos + hotel + traslados.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Paquete</th>
+            <th>Incluye</th>
+            <th>Duración</th>
+            <th>Precio desde</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Europa Express</td>
+            <td>Vuelo, 10 noches hotel 4★, tours</td>
+            <td>11 días</td>
+            <td>$1,599</td>
+            <td><button class="btn primary" onclick="go('#reservar')">Reservar</button></td>
+          </tr>
+          <tr>
+            <td>USA Coast to Coast</td>
+            <td>Vuelo, 8 noches, rent a car</td>
+            <td>9 días</td>
+            <td>$1,199</td>
+            <td><button class="btn primary" onclick="go('#reservar')">Reservar</button></td>
+          </tr>
+          <tr>
+            <td>Asia Maravillas</td>
+            <td>Vuelo, 12 noches, guía en español</td>
+            <td>13 días</td>
+            <td>$1,899</td>
+            <td><button class="btn primary" onclick="go('#reservar')">Reservar</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:24px">Beneficios</h3>
+      <ul class="list">
+        <li>🛫 Flexibilidad para cambiar fechas</li>
+        <li>💳 Pago en cuotas</li>
+        <li>🧳 Equipaje incluido en la mayoría de rutas</li>
+      </ul>
+    </section>
+
+    <!-- =================== NOSOTROS =================== -->
+    <section id="nosotros" class="page">
+      <h2>Sobre Expres Junior</h2>
+      <p>Somos una empresa peruana de viajes internacionales, enfocada en crear experiencias seguras, divertidas y con la mejor relación calidad-precio.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="content">
+            <h3>Misión</h3>
+            <p>Acercar el mundo a nuestros viajeros con soluciones simples y precios transparentes.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="content">
+            <h3>Visión</h3>
+            <p>Ser la agencia juvenil líder de Latinoamérica en viajes internacionales.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="content">
+            <h3>Valores</h3>
+            <p>Confianza, honestidad, diversidad y pasión por viajar.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 style="margin-top:24px">Preguntas frecuentes</h3>
+      <ul class="list" id="faq">
+        <li><strong>¿Cómo reprogramo mi vuelo?</strong><br/>Puedes cambiar tu fecha desde tu panel de reservas o escribiendo a soporte.</li>
+        <li><strong>¿Ofrecen seguros de viaje?</strong><br/>Sí, trabajamos con aseguradoras internacionales.</li>
+        <li><strong>¿Puedo pagar en cuotas?</strong><br/>Aceptamos tarjetas y transferencias con opción de cuotas.</li>
+      </ul>
+    </section>
+
+    <!-- =================== BLOG =================== -->
+    <section id="blog" class="page">
+      <h2>Blog de viajes</h2>
+      <div class="grid">
+        <article class="card">
+          <img alt="Consejos de equipaje" src="https://images.unsplash.com/photo-1518684079-3c830dcef090?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="content"><h3>Cómo hacer tu maleta perfecta</h3><p>Checklist para que no olvides nada.</p></div>
+        </article>
+        <article class="card">
+          <img alt="Ahorro" src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="content"><h3>Ahorrar en vuelos internacionales</h3><p>Trucos para encontrar tarifas bajas.</p></div>
+        </article>
+        <article class="card">
+          <img alt="Itinerario" src="https://images.unsplash.com/photo-1502920917128-1aa500764ce7?q=80&w=1600&auto=format&fit=crop"/>
+          <div class="content"><h3>Itinerarios de 7 días</h3><p>Ideas para Europa, USA y Asia.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================== CONTACTO =================== -->
+    <section id="contacto" class="page">
+      <h2>Contáctanos</h2>
+      <p>Escríbenos y armamos tu viaje soñado.</p>
+      <div class="grid" style="grid-template-columns:1.2fr .8fr">
+        <form class="card" onsubmit="enviarContacto(event)">
+          <div class="content">
+            <div class="field"><label>Nombre</label><input required placeholder="Tu nombre"/></div>
+            <div class="field"><label>Email</label><input required type="email" placeholder="tu@email.com"/></div>
+            <div class="field"><label>Mensaje</label><input required placeholder="Quiero cotizar un viaje a…"/></div>
+            <button class="btn primary" type="submit">Enviar</button>
+          </div>
+        </form>
+        <aside class="card">
+          <div class="content">
+            <h3>Información</h3>
+            <p>📍 Lima, Perú<br/>☎️ +51 999 999 999<br/>✉️ hola@expresjunior.com</p>
+            <p>Horario: L-V 9:00–18:00</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================== AYUDA / RESULTADOS / RESERVA =================== -->
+    <section id="ayuda" class="page">
+      <h2>Centro de ayuda</h2>
+      <p>Resuelve tus dudas o comunícate con un asesor.</p>
+      <ul class="list">
+        <li>📄 Políticas de cambios y devoluciones</li>
+        <li>🧾 Facturación y comprobantes</li>
+        <li>🔐 Seguridad y protección de datos</li>
+      </ul>
+    </section>
+
+    <section id="resultados" class="page">
+      <h2>Resultados de búsqueda</h2>
+      <p>Ejemplo de resultados (demo):</p>
+      <table>
+        <thead><tr><th>Aerolínea</th><th>Ruta</th><th>Fechas</th><th>Equipaje</th><th>Precio</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>SkyBlue</td><td>LIM → MAD</td><td>20/10 - 04/11</td><td>1 maleta</td><td>$730</td><td><button class="btn primary" onclick="go('#reservar')">Elegir</button></td></tr>
+          <tr><td>AndesAir</td><td>LIM → MIA</td><td>15/09 - 25/09</td><td>Cabina</td><td>$420</td><td><button class="btn primary" onclick="go('#reservar')">Elegir</button></td></tr>
+          <tr><td>Pacífico</td><td>LIM → NRT</td><td>10/11 - 22/11</td><td>1 maleta</td><td>$940</td><td><button class="btn primary" onclick="go('#reservar')">Elegir</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="reservar" class="page">
+      <h2>Reservar ahora</h2>
+      <p>Completa tus datos para confirmar la compra.</p>
+      <form class="card" onsubmit="confirmarReserva(event)">
+        <div class="content">
+          <div class="search-grid" style="grid-template-columns:repeat(3,1fr)">
+            <div class="field"><label>Nombres</label><input required placeholder="Tu nombre"/></div>
+            <div class="field"><label>Apellidos</label><input required placeholder="Tus apellidos"/></div>
+            <div class="field"><label>DNI/Pasaporte</label><input required placeholder="12345678"/></div>
+            <div class="field"><label>Correo</label><input required type="email" placeholder="tucorreo@dominio.com"/></div>
+            <div class="field"><label>Teléfono</label><input required type="tel" placeholder="+51 9xx xxx xxx"/></div>
+            <div class="field"><label>Medio de pago</label>
+              <select required>
+                <option>Tarjeta</option>
+                <option>Transferencia</option>
+                <option>Yape / Plin</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+            <input id="acepta" type="checkbox" required />
+            <label for="acepta">Acepto los términos y condiciones</label>
+          </div>
+          <div style="margin-top:14px">
+            <button class="btn primary" type="submit">Confirmar y pagar</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <h3>Expres Junior</h3>
+        <p>Agencia de viajes internacionales con base en Perú. Soñamos, planeamos y volamos contigo.</p>
+      </div>
+      <div>
+        <strong>Empresa</strong>
+        <a href="#nosotros" data-link>Quiénes somos</a>
+        <a href="#blog" data-link>Blog</a>
+        <a href="#ayuda" data-link>Ayuda</a>
+      </div>
+      <div>
+        <strong>Servicios</strong>
+        <a href="#destinos" data-link>Destinos</a>
+        <a href="#paquetes" data-link>Paquetes</a>
+        <a href="#reservar" data-link>Reservas</a>
+      </div>
+      <div>
+        <strong>Legal</strong>
+        <a href="#ayuda" data-link>Privacidad</a>
+        <a href="#ayuda" data-link>Términos</a>
+        <a href="#ayuda" data-link>Cookies</a>
+      </div>
+    </div>
+    <div class="container" style="margin-top:18px; color:#64748b">© <span id="year"></span> Expres Junior. Todos los derechos reservados.</div>
+  </footer>
+
+  <!-- ====== JS simple para navegación de "páginas" ====== -->
+  <script>
+    const pages = Array.from(document.querySelectorAll('section.page'));
+    const links = Array.from(document.querySelectorAll('[data-link]'));
+
+    function show(hash){
+      const id = (hash || location.hash || '#home').replace('#','');
+      pages.forEach(p=>p.classList.toggle('active', p.id===id));
+      links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===`#${id}`));
+      if(!pages.find(p=>p.id===id)){
+        go('#home');
+      }
+    }
+    function go(hash){
+      history.pushState({}, '', hash);
+      show(hash);
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    window.addEventListener('hashchange', ()=>show());
+    window.addEventListener('DOMContentLoaded', ()=>{
+      document.getElementById('year').textContent = new Date().getFullYear();
+      show();
+    });
+
+    function enviarContacto(e){
+      e.preventDefault();
+      alert('¡Gracias! Te responderemos por email en breve.');
+      go('#home');
+    }
+    function confirmarReserva(e){
+      e.preventDefault();
+      alert('Reserva registrada. Recibirás un correo con el detalle de pago.');
+      go('#home');
+    }
+  </script>
+</body>
+</html>
